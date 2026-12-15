@@ -1,0 +1,438 @@
+[
+  {
+    "name": "ดารามิมิ",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#A0B8CC",
+      "pattern": "#2D7AAC",
+      "eyes": "#3525C0"
+    },
+    "fur_pattern": "spots",
+    "description": "แมวลายจุด บุคลิก ISTJ ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #A0B8CC, spots pattern #2D7AAC, eyes #3525C0. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "มุกพาย",
+    "rarity": "SR",
+    "species": "normal",
+    "colors": {
+      "body": "#D39D8A → #83CEAA",
+      "pattern": "#3D8F77",
+      "eyes": "#374AE3",
+      "tail": "#E0AA91 → #59ACC0",
+      "ears": "#E6E4CD"
+    },
+    "fur_pattern": "solid",
+    "tail_pattern": "gradient tail",
+    "ear_pattern": "tipped ears",
+    "description": "แมวสีล้วน บุคลิก ENFJ ขยับทีไรขนโลหะก็วาบเป็นเงา",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #D39D8A → #83CEAA metallic gradient with a bright sheen, solid pattern #3D8F77, eyes #374AE3, gradient tail tail #E0AA91 → #59ACC0, tipped ears #E6E4CD. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ไอริสดอท",
+    "rarity": "R",
+    "species": "normal",
+    "colors": {
+      "body": "#A597E0",
+      "pattern": "#E1CB9F",
+      "eyes": "#BDB319",
+      "tail": "#934DB3"
+    },
+    "fur_pattern": "heart patch",
+    "tail_pattern": "gradient tail",
+    "description": "แมวลายหัวใจ บุคลิก ENTJ ซ่อนประกายโลหะไว้ในขน",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #A597E0, heart patch pattern #E1CB9F, eyes #BDB319, gradient tail tail #934DB3. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ชาเย็นมู่หลี",
+    "rarity": "R",
+    "species": "normal",
+    "colors": {
+      "body": "#ACE3C8",
+      "pattern": "#E0E7EC",
+      "eyes": "#CC5344",
+      "tail": "#4DB2B3"
+    },
+    "fur_pattern": "spots",
+    "tail_pattern": "gradient tail",
+    "description": "แมวลายจุด บุคลิก ENFP ซ่อนประกายโลหะไว้ในขน",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #ACE3C8, spots pattern #E0E7EC, eyes #CC5344, gradient tail tail #4DB2B3. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "บิสกิตโกะ",
+    "rarity": "SSR",
+    "species": "demon cat",
+    "colors": {
+      "body": "#73315A → #BD4A64",
+      "pattern": "#CD9D89",
+      "eyes": "#FFBA63",
+      "tail": "#BD933E → #C95C77",
+      "ears": "#E4CD9D"
+    },
+    "fur_pattern": "smoke",
+    "tail_pattern": "ember tip",
+    "ear_pattern": "split color",
+    "elements": [
+      "fire",
+      "shadow",
+      "void"
+    ],
+    "special_effect": "floating embers and glowing eyes",
+    "description": "ดูดุแต่ขี้อ้อน หางติดไฟเพราะตื่นเต้นทุกครั้งที่ได้กินปลา",
+    "image_prompt": "Cute chibi demon cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #73315A → #BD4A64 metallic gradient with a bright sheen, smoke pattern #CD9D89, eyes #FFBA63, ember tip tail #BD933E → #C95C77, split color #E4CD9D. Elements: fire, shadow, void. Effect: floating embers and glowing eyes. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "โซดาแซม",
+    "rarity": "SR",
+    "species": "normal",
+    "colors": {
+      "body": "#ECE8D5 → #5ADB81",
+      "pattern": "#3D8F5B",
+      "eyes": "#3A81CC",
+      "tail": "#F0E6D2 → #59C0BD",
+      "ears": "#C1C5D0"
+    },
+    "fur_pattern": "tuxedo",
+    "tail_pattern": "gradient tail",
+    "ear_pattern": "split color",
+    "description": "แมวทักซิโด้ บุคลิก ENFP ขยับทีไรขนโลหะก็วาบเป็นเงา",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #ECE8D5 → #5ADB81 metallic gradient with a bright sheen, tuxedo pattern #3D8F5B, eyes #3A81CC, gradient tail tail #F0E6D2 → #59C0BD, split color #C1C5D0. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "เมฆมิมิ",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#D2A88B",
+      "pattern": "#A0673F",
+      "eyes": "#A732B3"
+    },
+    "fur_pattern": "mask",
+    "description": "แมวหน้ากาก บุคลิก ISFP ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #D2A88B, mask pattern #A0673F, eyes #A732B3. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ตะวันซ่า",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#B0ABD6",
+      "pattern": "#374EB8",
+      "eyes": "#D7E224"
+    },
+    "fur_pattern": "marble",
+    "description": "แมวลายหินอ่อน บุคลิก ENTP ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #B0ABD6, marble pattern #374EB8, eyes #D7E224. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "มะลิมู่หลี",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#D2CFA2",
+      "pattern": "#729E29",
+      "eyes": "#2B2EAD"
+    },
+    "fur_pattern": "tuxedo",
+    "description": "แมวทักซิโด้ บุคลิก ISFP ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #D2CFA2, tuxedo pattern #729E29, eyes #2B2EAD. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ละมุนจัง",
+    "rarity": "R",
+    "species": "normal",
+    "colors": {
+      "body": "#B2C4E4",
+      "pattern": "#E4CE9F",
+      "eyes": "#A42FD7",
+      "tail": "#E3CCA2"
+    },
+    "fur_pattern": "spots",
+    "tail_pattern": "rings",
+    "description": "แมวลายจุด บุคลิก ISTJ ซ่อนประกายโลหะไว้ในขน",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #B2C4E4, spots pattern #E4CE9F, eyes #A42FD7, rings tail #E3CCA2. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "มุกซ่า",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#9CB6D9",
+      "pattern": "#437CA8",
+      "eyes": "#96D142"
+    },
+    "fur_pattern": "mask",
+    "description": "แมวหน้ากาก บุคลิก ESTJ ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #9CB6D9, mask pattern #437CA8, eyes #96D142. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "มุกลิน",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#BEC3DA",
+      "pattern": "#4A4480",
+      "eyes": "#35AA94"
+    },
+    "fur_pattern": "solid",
+    "description": "แมวสีล้วน บุคลิก ESFJ ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #BEC3DA, solid pattern #4A4480, eyes #35AA94. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "บิสกิตรูบี้",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#CABDE1",
+      "pattern": "#7F34A2",
+      "eyes": "#E526C3"
+    },
+    "fur_pattern": "heart patch",
+    "description": "แมวลายหัวใจ บุคลิก INTP ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #CABDE1, heart patch pattern #7F34A2, eyes #E526C3. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "กำมะหยี่นุ่ม",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#D8C9B1",
+      "pattern": "#A1A749",
+      "eyes": "#93E635"
+    },
+    "fur_pattern": "calico",
+    "description": "แมวสามสี บุคลิก ESFP ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #D8C9B1, calico pattern #A1A749, eyes #93E635. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "โมจิดอท",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#99B7D8",
+      "pattern": "#3D3DB1",
+      "eyes": "#22CB47"
+    },
+    "fur_pattern": "tuxedo",
+    "description": "แมวทักซิโด้ บุคลิก ISTJ ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #99B7D8, tuxedo pattern #3D3DB1, eyes #22CB47. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ลาเต้นุ่ม",
+    "rarity": "SR",
+    "species": "normal",
+    "colors": {
+      "body": "#5E626D → #7F8FCE",
+      "pattern": "#3D568F",
+      "eyes": "#6EBB39",
+      "tail": "#C1C4CE",
+      "ears": "#DDAB92"
+    },
+    "fur_pattern": "marble",
+    "tail_pattern": "striped tip",
+    "ear_pattern": "split color",
+    "description": "แมวลายหินอ่อน บุคลิก ISFJ ขยับทีไรขนโลหะก็วาบเป็นเงา",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #5E626D → #7F8FCE metallic gradient with a bright sheen, marble pattern #3D568F, eyes #6EBB39, striped tip tail #C1C4CE, split color #DDAB92. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ซิลพัฟ",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#8FBCD5",
+      "pattern": "#499F96",
+      "eyes": "#76BF2A"
+    },
+    "fur_pattern": "calico",
+    "description": "แมวสามสี บุคลิก ESTJ ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #8FBCD5, calico pattern #499F96, eyes #76BF2A. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "สายหมอกป๊อป",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#D6D5A6",
+      "pattern": "#B99134",
+      "eyes": "#43A2CA"
+    },
+    "fur_pattern": "spots",
+    "description": "แมวลายจุด บุคลิก ISTP ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #D6D5A6, spots pattern #B99134, eyes #43A2CA. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ลาเต้ฮานะ",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#ACA8D7",
+      "pattern": "#48548F",
+      "eyes": "#28CF25"
+    },
+    "fur_pattern": "spots",
+    "description": "แมวลายจุด บุคลิก INTP ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #ACA8D7, spots pattern #48548F, eyes #28CF25. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "คาราเมลลูน่า",
+    "rarity": "SR",
+    "species": "normal",
+    "colors": {
+      "body": "#E1AC98 → #87E1CE",
+      "pattern": "#3D8F6B",
+      "eyes": "#2DCEE5",
+      "tail": "#BAC3C5",
+      "ears": "#BFC4CD"
+    },
+    "fur_pattern": "tuxedo",
+    "tail_pattern": "banded",
+    "ear_pattern": "split color",
+    "description": "แมวทักซิโด้ บุคลิก INFJ ขยับทีไรขนโลหะก็วาบเป็นเงา",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #E1AC98 → #87E1CE metallic gradient with a bright sheen, tuxedo pattern #3D8F6B, eyes #2DCEE5, banded tail #BAC3C5, split color #BFC4CD. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ขนุนโทโร่",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#E0D595",
+      "pattern": "#879445",
+      "eyes": "#D32536"
+    },
+    "fur_pattern": "tuxedo",
+    "description": "แมวทักซิโด้ บุคลิก ESFP ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #E0D595, tuxedo pattern #879445, eyes #D32536. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ลาเต้บี",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#8990C8",
+      "pattern": "#403D8A",
+      "eyes": "#239FBE"
+    },
+    "fur_pattern": "tabby",
+    "description": "แมวลายเสือ บุคลิก ESTJ ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #8990C8, tabby pattern #403D8A, eyes #239FBE. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ปุยนุ่นดอท",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#C7A4E1",
+      "pattern": "#3A319B",
+      "eyes": "#CE2517"
+    },
+    "fur_pattern": "calico",
+    "description": "แมวสามสี บุคลิก ENTJ ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #C7A4E1, calico pattern #3A319B, eyes #CE2517. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ไอริสลิน",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#E0BF9B",
+      "pattern": "#B9B335",
+      "eyes": "#23E34C"
+    },
+    "fur_pattern": "solid",
+    "description": "แมวสีล้วน บุคลิก ESTP ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #E0BF9B, solid pattern #B9B335, eyes #23E34C. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ปีโป้ลิน",
+    "rarity": "R",
+    "species": "normal",
+    "colors": {
+      "body": "#B1E2CD",
+      "pattern": "#E9E1CC",
+      "eyes": "#B8282A",
+      "tail": "#E1E2E8"
+    },
+    "fur_pattern": "tabby",
+    "tail_pattern": "gradient tail",
+    "description": "แมวลายเสือ บุคลิก ENFJ ซ่อนประกายโลหะไว้ในขน",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #B1E2CD, tabby pattern #E9E1CC, eyes #B8282A, gradient tail tail #E1E2E8. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "เพทายป๊อป",
+    "rarity": "SR",
+    "species": "normal",
+    "colors": {
+      "body": "#7A8BD5 → #D8A792",
+      "pattern": "#3D788F",
+      "eyes": "#3EC6BD",
+      "tail": "#D7DAE3",
+      "ears": "#E0E9EC"
+    },
+    "fur_pattern": "solid",
+    "tail_pattern": "striped tip",
+    "ear_pattern": "inner glow",
+    "description": "แมวสีล้วน บุคลิก ESTJ ขยับทีไรขนโลหะก็วาบเป็นเงา",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #7A8BD5 → #D8A792 metallic gradient with a bright sheen, solid pattern #3D788F, eyes #3EC6BD, striped tip tail #D7DAE3, inner glow #E0E9EC. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "เงาฮานะ",
+    "rarity": "SR",
+    "species": "normal",
+    "colors": {
+      "body": "#6D8BD3 → #DFC89A",
+      "pattern": "#5E3D8F",
+      "eyes": "#C6A74C",
+      "tail": "#DCE0E6",
+      "ears": "#EAE1CE"
+    },
+    "fur_pattern": "spots",
+    "tail_pattern": "banded",
+    "ear_pattern": "split color",
+    "description": "แมวลายจุด บุคลิก ISFJ ขยับทีไรขนโลหะก็วาบเป็นเงา",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #6D8BD3 → #DFC89A metallic gradient with a bright sheen, spots pattern #5E3D8F, eyes #C6A74C, banded tail #DCE0E6, split color #EAE1CE. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ชาเย็นมิมิ",
+    "rarity": "N",
+    "species": "normal",
+    "colors": {
+      "body": "#B9B5DC",
+      "pattern": "#506A9F",
+      "eyes": "#564ACF"
+    },
+    "fur_pattern": "tuxedo",
+    "description": "แมวทักซิโด้ บุคลิก ENTP ขนนุ่มสีไม่ซ้ำใคร",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #B9B5DC, tuxedo pattern #506A9F, eyes #564ACF. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ทองหยอดแซม",
+    "rarity": "R",
+    "species": "normal",
+    "colors": {
+      "body": "#DBC9AB",
+      "pattern": "#DCA693",
+      "eyes": "#3DDEBF",
+      "tail": "#E0CB9D"
+    },
+    "fur_pattern": "tabby",
+    "tail_pattern": "rings",
+    "description": "แมวลายเสือ บุคลิก ISTP ซ่อนประกายโลหะไว้ในขน",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #DBC9AB, tabby pattern #DCA693, eyes #3DDEBF, rings tail #E0CB9D. Plain background, friendly expression, no text."
+  },
+  {
+    "name": "ไหมฟ้าซ่า",
+    "rarity": "R",
+    "species": "normal",
+    "colors": {
+      "body": "#D4D390",
+      "pattern": "#555D63",
+      "eyes": "#43D8A9",
+      "tail": "#81B34D"
+    },
+    "fur_pattern": "heart patch",
+    "tail_pattern": "gradient tail",
+    "description": "แมวลายหัวใจ บุคลิก ISFP ซ่อนประกายโลหะไว้ในขน",
+    "image_prompt": "Cute chibi cat, sitting, front view, big head, thick dark plum outline, flat mobile-game sticker style. Body #D4D390, heart patch pattern #555D63, eyes #43D8A9, gradient tail tail #81B34D. Plain background, friendly expression, no text."
+  }
+]
