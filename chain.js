@@ -4,6 +4,7 @@ const C = window.CAT_CONFIG, G = window.CatGame, $ = i => document.getElementByI
 const NET = C.testnet
   ? { id: 25925, name: 'KUB Testnet', rpc: 'https://rpc-testnet.bitkubchain.io', scan: 'https://testnet.kubscan.com', sym: 'tKUB' }
   : { id: 96, name: 'KUB Mainnet', rpc: 'https://rpc.bitkubchain.io', scan: 'https://www.kubscan.com', sym: 'KUB' };
+const TXKEY = C.testnet ? 'catTx' : 'catTx96'; // each network keeps its own history
 const HEX = '0x' + NET.id.toString(16);
 const ABI = ['function finishRun(uint32,uint32,bool,bool)', 'function openBox() returns (uint256)', 'function fuse(uint256,uint256)', 'function claimBoss(uint32)',
   'function acceptInvite(address)', 'function buyStar()', 'function claimSolana(bytes32,bytes)', 'function starPrice() view returns (uint256)', 'function usdt() view returns (address)',
@@ -17,7 +18,7 @@ const read = new JsonRpcProvider(NET.rpc, NET.id, { staticNetwork: true, polling
 const wait = ms => new Promise(r => setTimeout(r, ms)), short = a => a.slice(0, 6) + '…' + a.slice(-4);
 const wallets = []; addEventListener('eip6963:announceProvider', e => { if (!wallets.some(w => w.info.uuid === e.detail.info.uuid)) { wallets.push(e.detail); render(); } });
 dispatchEvent(new Event('eip6963:requestProvider'));
-let eth, me, D = null, busy = '', log = []; try { log = JSON.parse(localStorage.getItem('catTx') || '[]'); } catch {}
+let eth, me, D = null, busy = '', log = []; try { log = JSON.parse(localStorage.getItem(TXKEY) || '[]'); } catch {}
 const ref = new URLSearchParams(location.search).get('ref');
 
 const say = t => { busy = t; render(); };
@@ -45,7 +46,7 @@ async function send(name, c, fn, args) {
   const gp = await read.send('eth_gasPrice', []);
   say(name + ': ยืนยันในกระเป๋า…');
   const hash = await eth.request({ method: 'eth_sendTransaction', params: [{ ...tx, gas: '0x' + (gas * 125n / 100n).toString(16), gasPrice: gp, type: '0x0' }] });
-  log.unshift({ name, hash }); log = log.slice(0, 12); try { localStorage.setItem('catTx', JSON.stringify(log)); } catch {}
+  log.unshift({ name, hash }); log = log.slice(0, 12); try { localStorage.setItem(TXKEY, JSON.stringify(log)); } catch {}
   say(name + ': รอเชนยืนยัน…');
   for (let i = 0; i < 40; i++) { await wait(5000); const r = await read.getTransactionReceipt(hash).catch(() => null); if (r) { if (!r.status) throw new Error('รายการไม่ผ่านบนเชน'); return r; } }
   throw new Error('ยังไม่ยืนยัน ดูสถานะที่ KUB Scan จากรายการด้านล่าง');
@@ -84,7 +85,7 @@ const act = {
       const key = new W.PublicKey(publicKey.toString()), t = new W.Transaction({ feePayer: key, recentBlockhash: b.blockhash });
       t.add(new W.TransactionInstruction({ programId: new W.PublicKey('MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr'), keys: [{ pubkey: key, isSigner: true, isWritable: false }], data: new TextEncoder().encode('cat-house:' + me.toLowerCase()) }));
       say('ยืนยันใน Phantom…'); sig = (await ph.signAndSendTransaction(t)).signature; try { localStorage.setItem('catSol:' + me, sig); } catch {}
-      log.unshift({ name: 'Solana memo', hash: sig, sol: b.cluster }); try { localStorage.setItem('catTx', JSON.stringify(log)); } catch {}
+      log.unshift({ name: 'Solana memo', hash: sig, sol: b.cluster }); try { localStorage.setItem(TXKEY, JSON.stringify(log)); } catch {}
     }
     let v; for (let i = 0; i < 12; i++) { say('ตรวจรายการบน Solana…'); v = await (await fetch('api/solana', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ signature: sig, player: me }) })).json(); if (v.proof || !v.retry) break; await wait(4000); }
     if (!v.proof) { if (!v.retry) try { localStorage.removeItem('catSol:' + me); } catch {} throw new Error(v.error || 'ยืนยัน Solana ไม่สำเร็จ'); }

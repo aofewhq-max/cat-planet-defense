@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>Deploy CatHouse</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:,">
 <style>body{font:16px/1.6 system-ui,"Noto Sans Thai",sans-serif;max-width:640px;margin:auto;padding:20px 16px;background:#fff6ea;color:#3b1233}h1{font-size:28px;line-height:1.2}button,input,select{font:inherit;min-height:44px;width:100%;box-sizing:border-box;border-radius:12px;padding:8px 12px;border:2px solid #3b1233;background:#fff;color:inherit}button{background:#d81e5b;color:#fff;font-weight:700;border:0;margin-top:10px}button:disabled{background:#b99aa6}pre{background:#fff;padding:12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}label{display:block;margin-top:12px;font-weight:700}</style></head><body>
 <h1>Deploy CatHouse ขึ้น KUB</h1><p>หน้านี้คอมไพล์ contract ในเบราว์เซอร์ของคุณ แล้วให้กระเป๋าของคุณเป็นคนเซ็น กระเป๋าที่ deploy จะเป็นผู้รับ USDT จากการขายแมวพิเศษ และเปลี่ยนภายหลังไม่ได้</p>
-<label for="net">เครือข่าย</label><select id="net"><option value="25925">KUB Testnet (ทดลอง ใช้ tKUB)</option><option value="96">KUB Mainnet (ใช้ส่งงาน)</option></select>
+<label for="net">เครือข่าย</label><select id="net"><option value="96">KUB Mainnet (ใช้ส่งงาน)</option><option value="25925">KUB Testnet (ทดลอง ใช้ tKUB)</option></select>
 <label for="wal">กระเป๋า</label><select id="wal"><option value="">กระเป๋าหลักของเบราว์เซอร์</option></select>
 <label for="price">ราคาแมวพิเศษ (USDT)</label><input id="price" inputmode="decimal" value="0.1">
-<label for="signer">ที่อยู่ผู้ตรวจ Solana</label><input id="signer" placeholder="0x…">
+<label for="signer">ที่อยู่ผู้ตรวจ Solana</label><input id="signer" placeholder="0x…" value="0x35F34B5aD7dad1a0E2561Dacb9B24e8D7730066a">
 <button id="gen">สร้างคีย์ผู้ตรวจใหม่</button><pre id="key" hidden></pre>
-<button id="comp">1. คอมไพล์</button><button id="dep" disabled>2. Deploy ด้วยกระเป๋า</button><button id="mint">รับ 1 USDT ทดลอง (เฉพาะ Testnet)</button><button id="json" disabled>บันทึกไฟล์สำหรับ verify บน KUB Scan</button><pre id="out" role="status">พร้อม</pre>
+<button id="comp">1. คอมไพล์</button><button id="dep" disabled>2. Deploy ด้วยกระเป๋า</button><button id="mint" hidden>รับ 1 USDT ทดลอง (เฉพาะ Testnet)</button><button id="json" disabled>บันทึกไฟล์สำหรับ verify บน KUB Scan</button><pre id="out" role="status">พร้อม</pre>
 <script type="module">
 import { Interface, Wallet, isAddress, parseUnits, getAddress } from 'https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.min.js';
 const $ = i => document.getElementById(i), out = t => $('out').textContent = t; let C, input;
@@ -46,7 +46,7 @@ $('dep').onclick = async () => { $('dep').disabled = true; try {
   const args = [N.usdt, getAddress($('signer').value.trim()), price], data = '0x' + C.evm.bytecode.object + new Interface(C.abi).encodeDeploy(args).slice(2);
   const hash = await sendTx(eth, N, () => ({ data }), max => out(`ค่า gas สูงสุดราว ${(Number(max) / 1e18).toFixed(4)} ${N.sym} ยืนยันในกระเป๋า`)); out('ส่งแล้ว รอยืนยัน\n' + hash);
   for (let i = 0; i < 60; i++) { await new Promise(r => setTimeout(r, 5000)); const r = await rpc(N, 'eth_getTransactionReceipt', [hash]).catch(() => null); if (!r) continue; if (r.status !== '0x1') throw new Error('deploy ไม่ผ่าน ' + hash);
-    const a = getAddress(r.contractAddress); return out(`สำเร็จ\nContract: ${a}\n${N.scan}/address/${a}\n\nแก้ config.js เป็น\nwindow.CAT_CONFIG = { contract: '${a}', testnet: ${N.id !== 96} };\n\nใส่ใน Vercel\nCONTRACT=${a}\nCHAIN_ID=${N.id}\n\nConstructor (ใช้ตอน verify)\n${new Interface(C.abi).encodeDeploy(args).slice(2)}`); }
+    const a = getAddress(r.contractAddress); return out(`สำเร็จ\nContract: ${a}\n${N.scan}/address/${a}\n\nแก้ config.js เป็น\nwindow.CAT_CONFIG = { contract: '${a}', testnet: ${N.id !== 96}, mock: false };\n\nใส่ใน Vercel\nCONTRACT=${a}\nCHAIN_ID=${N.id}\n\nConstructor (ใช้ตอน verify)\n${new Interface(C.abi).encodeDeploy(args).slice(2)}`); }
   out('ยังไม่ยืนยัน ตรวจที่ KUB Scan ก่อนกดซ้ำ\n' + hash);
 } catch (e) { out(fail(e)); $('dep').disabled = false; } };
 </script></body></html>
