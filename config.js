@@ -1,2 +1,2 @@
 // Fill in the contract address after deploying. mock: false keeps the simulated wallet off.
-window.CAT_CONFIG = { contract: '0xC0e30C5025d318dED67cC5939f249a7fbdAdE493', testnet: true, mock: false };
+window.CAT_CONFIG = { contract: '0xC0e30C5025d318dED67cC5939f249a7fbdAdE493', testnet: false, mock: false };

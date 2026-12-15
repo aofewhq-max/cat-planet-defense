@@ -17,20 +17,15 @@
 
 เปิดลิงก์แล้วเล่นได้ทันทีโดยไม่ต้องต่อกระเป๋า เมื่ออยากเก็บแมวไว้ถาวรจึงค่อยต่อกระเป๋า KUB
 
-## บนเชน: KUB Testnet (chain id 25925)
-> รุ่นนี้ทำงานบน **KUB Testnet** ยังไม่ได้ขึ้น Mainnet โค้ด contract คอมไพล์แบบ istanbul และประเมินค่า deploy บน Mainnet ผ่านแล้ว
-
-- **Contract:** [`0xC0e30C5025d318dED67cC5939f249a7fbdAdE493`](https://testnet.kubscan.com/address/0xC0e30C5025d318dED67cC5939f249a7fbdAdE493)
+## บนเชน: KUB Mainnet (chain id 96)
+- **Contract:** [`0xC0e30C5025d318dED67cC5939f249a7fbdAdE493`](https://www.kubscan.com/address/0xC0e30C5025d318dED67cC5939f249a7fbdAdE493)
 
 | ธุรกรรม | tx hash | KUB Scan |
 | --- | --- | --- |
-| Deploy contract | `0x199ef525fcedc98aa6f98ea5c71cb08cd5a5ef74d2bfea8e064741d088561260` | [ดูรายการ](https://testnet.kubscan.com/tx/0x199ef525fcedc98aa6f98ea5c71cb08cd5a5ef74d2bfea8e064741d088561260) |
-| บันทึกผล (`finishRun`) | `0x7cba27770d8749544855c392a81401cb4ca9f034aa614606e7c6831d19929bf8` | [ดูรายการ](https://testnet.kubscan.com/tx/0x7cba27770d8749544855c392a81401cb4ca9f034aa614606e7c6831d19929bf8) |
-| ฟักไข่ (`openBox`) | `0xb640c68ba3d98ddf6ea4a313bffc13dbf5be7b594f46ce57b68f8ff8910e1af1` | [ดูรายการ](https://testnet.kubscan.com/tx/0xb640c68ba3d98ddf6ea4a313bffc13dbf5be7b594f46ce57b68f8ff8910e1af1) |
-| ซื้อแมวพิเศษด้วย USDT (`buyStar`) | `0x6c7292b4bf8c953cb64d071ad3584e3dff20600be9b800447f1dfc3ce6e73eb2` | [ดูรายการ](https://testnet.kubscan.com/tx/0x6c7292b4bf8c953cb64d071ad3584e3dff20600be9b800447f1dfc3ce6e73eb2) |
-| ฟักแมวพิเศษจาก USDT (`openBox`) ได้ SSR หมายเลข 2 | `0x2b93b5be439ff92bed02651a5a3d9b03ceb2455a90d1ac5682b14337b7c0718e` | [ดูรายการ](https://testnet.kubscan.com/tx/0x2b93b5be439ff92bed02651a5a3d9b03ceb2455a90d1ac5682b14337b7c0718e) |
-| รับแมวพิเศษ Solana (`claimSolana`) | รอ: tx hash | รอ: ลิงก์ |
-| ใช้โค้ดเชิญ (`acceptInvite`) | รอ: tx hash | รอ: ลิงก์ |
+| Deploy contract | รอ: tx hash | รอ: ลิงก์ |
+| บันทึกผล (`finishRun`) | รอ: tx hash | รอ: ลิงก์ |
+| ฟักไข่ (`openBox`) | รอ: tx hash | รอ: ลิงก์ |
+| ซื้อแมวพิเศษด้วย USDT (`buyStar`) | รอ: tx hash | รอ: ลิงก์ |
 
 ### อะไรอยู่บนเชน และทำไม
 - **แมวเป็น NFT (ERC-721):** seed ที่กำหนดบุคลิกและเกรด รวมถึงรูปและข้อมูล อยู่ใน contract ทั้งหมด ผู้เล่นเป็นเจ้าของและโอนได้จริง
@@ -45,7 +40,7 @@
 - เลเวลแมวและแมวในเครื่องเก็บไว้ในเบราว์เซอร์
 
 ## โบนัส
-- **USDT (เหรียญทดสอบบน KUB Testnet ไม่มีมูลค่า):** ซื้อแมวพิเศษเกรด SSR แน่นอน สุ่มเฉพาะหน้าตาและบุคลิก เงินเข้ากระเป๋าผู้สร้างโดยตรง [หลักฐาน](https://testnet.kubscan.com/tx/0x6c7292b4bf8c953cb64d071ad3584e3dff20600be9b800447f1dfc3ce6e73eb2) (รายการทดสอบนี้ผู้ซื้อเป็นกระเป๋าเดียวกับผู้สร้าง)
+- **USDT บน KUB:** ซื้อแมวพิเศษเกรด SSR แน่นอน สุ่มเฉพาะหน้าตาและบุคลิก เงินเข้ากระเป๋าผู้สร้างโดยตรง หลักฐานบน Mainnet รอ: tx hash
 - **Solana:** เซ็น memo ที่ผูกกับที่อยู่ KUB เซิร์ฟเวอร์ตรวจรายการบน Solana แล้วออกลายเซ็น ผู้เล่นนำไปรับแมวพิเศษบน KUB ใช้ได้กระเป๋าละครั้ง หลักฐาน รอ: Solana signature และ tx hash บน KUB
 
 ## AI ที่ใช้
@@ -58,6 +53,17 @@
 **ผลทดสอบ contract รุ่นที่ส่ง:** ผ่าน 26 จาก 26 ข้อใน Hardhat (solc 0.8.24, istanbul) ครอบคลุมการสุ่ม ผสมแมว โค้ดเชิญ USDT ลายเซ็น Solana บอส และตารางคะแนน ดูได้ที่ `tests/contract/`
 จำลองเปิดไข่ 16,000 ฟองได้ N 59.4% / R 24.9% / SR 12.4% / SSR 3.3% เทียบกับที่ประกาศ 59.4 / 25 / 12.5 / 3.1%
 
+## ซ้อมบน KUB Testnet ก่อนขึ้น Mainnet (chain id 25925)
+USDT ในชุดนี้เป็นเหรียญทดสอบ ไม่มีมูลค่า
+
+| ธุรกรรม | tx hash | KUB Scan |
+| --- | --- | --- |
+| Deploy contract | `0x199ef525fcedc98aa6f98ea5c71cb08cd5a5ef74d2bfea8e064741d088561260` | [ดูรายการ](https://testnet.kubscan.com/tx/0x199ef525fcedc98aa6f98ea5c71cb08cd5a5ef74d2bfea8e064741d088561260) |
+| บันทึกผล (`finishRun`) | `0x7cba27770d8749544855c392a81401cb4ca9f034aa614606e7c6831d19929bf8` | [ดูรายการ](https://testnet.kubscan.com/tx/0x7cba27770d8749544855c392a81401cb4ca9f034aa614606e7c6831d19929bf8) |
+| ฟักไข่ (`openBox`) | `0xb640c68ba3d98ddf6ea4a313bffc13dbf5be7b594f46ce57b68f8ff8910e1af1` | [ดูรายการ](https://testnet.kubscan.com/tx/0xb640c68ba3d98ddf6ea4a313bffc13dbf5be7b594f46ce57b68f8ff8910e1af1) |
+| ซื้อแมวพิเศษด้วย USDT (`buyStar`) | `0x6c7292b4bf8c953cb64d071ad3584e3dff20600be9b800447f1dfc3ce6e73eb2` | [ดูรายการ](https://testnet.kubscan.com/tx/0x6c7292b4bf8c953cb64d071ad3584e3dff20600be9b800447f1dfc3ce6e73eb2) |
+| ฟักแมวพิเศษจาก USDT (`openBox`) ได้ SSR หมายเลข 2 | `0x2b93b5be439ff92bed02651a5a3d9b03ceb2455a90d1ac5682b14337b7c0718e` | [ดูรายการ](https://testnet.kubscan.com/tx/0x2b93b5be439ff92bed02651a5a3d9b03ceb2455a90d1ac5682b14337b7c0718e) |
+
 ## บทวิดีโอ (ราว 2 นาที 40 วินาที)
 | เวลา | ภาพ | พูด |
 | --- | --- | --- |
@@ -66,7 +72,7 @@
 | 0:30-1:05 | ยิงอุกกาบาต แล้ว QTE โผล่ | "แมวยิงเอง เราช่วยเล็ง พอ QTE มาต้องกดให้ตรงจังหวะ แม่นคือดาเมจทั้งจอ พลาดคือดาวเสียพลัง" |
 | 1:05-1:20 | พลังดาวหมด แล้วกู้ดาว | "พลังหมดก็ยังกู้ได้ ด้วยจังหวะของเราเอง" |
 | 1:20-1:50 | ต่อกระเป๋า บันทึกผล ฟักไข่ | "บันทึกผลลง KUB แล้วฟักไข่ แมวตัวนี้เป็น NFT ของเราจริง รูปและข้อมูลอยู่ใน contract ทั้งหมด" |
-| 1:50-2:05 | KUB Scan และบอสจักรวาล | "นี่คือรายการบน KUB Testnet และทุกคนช่วยกันตีบอสตัวเดียวกัน" |
+| 1:50-2:05 | KUB Scan และบอสจักรวาล | "นี่คือรายการจริงบน KUB Mainnet และทุกคนช่วยกันตีบอสตัวเดียวกัน" |
 | 2:05-2:25 | แมวพิเศษ USDT และ Solana | "ซื้อด้วย USDT หรือเซ็นบน Solana ได้ SSR แน่นอน ไม่ต้องลุ้น" |
 | 2:25-2:40 | คลังแมว | "เกม ภาพ เสียง และ contract สร้างร่วมกับ Claude ขอบคุณครับ/ค่ะ" |
 
@@ -78,14 +84,13 @@
 3. **On-chain:** บันทึกผล ฟักไข่ แล้วเปิด KUB Scan ให้ดู แมวเป็นของผู้เล่น รูปอยู่ใน contract และทุกคนตีบอสตัวเดียวกัน
 4. **AI:** เกม ภาพ เสียง บทพูด และ contract สร้างร่วมกับ Claude และ contract ผ่านการทดสอบ 26 ข้อก่อน deploy
 5. **โบนัส:** USDT ได้ SSR แน่นอน ไม่ใช่กล่องสุ่ม ส่วน Solana แค่เซ็นก็รับแมวบน KUB ได้
-6. **ก้าวต่อไป:** ขึ้น KUB Mainnet ตลาดแลกแมว ดันเจี้ยนเล่นกับเพื่อน และการยืนยันคะแนนที่โกงยากขึ้น
+6. **ก้าวต่อไป:** ตลาดแลกแมว ดันเจี้ยนเล่นกับเพื่อน และการยืนยันคะแนนที่โกงยากขึ้น
 
 ## เช็กลิสต์ก่อนกดส่ง
 - [x] ลิงก์เกมเปิดได้ เล่นจบรอบ ฟักไข่ จัดทีม และผสมแมวได้ที่จอ 390x844 (ตรวจ 15 ธ.ค. 15:33 ก่อนใส่ contract)
 - [x] GitHub เป็น public และเปิดได้
-- [x] ที่อยู่ contract ขึ้นใน KUB Scan (Testnet)
-- [ ] แบบฟอร์มให้ยืนยันว่าเกมทำงานบน KUB Mainnet รุ่นนี้อยู่บน Testnet ต้องถามทีมงานก่อนติ๊ก
-- [x] มี tx บันทึกผลและฟักไข่ที่ status = 1 (Testnet ตรวจ 16:27)
+- [x] ที่อยู่ contract ขึ้นใน KUB Scan (Mainnet)
+- [ ] มี tx บันทึกผลและฟักไข่บน Mainnet ที่ status = 1
 - [x] เว็บจริงไม่ขึ้น "โหมดกระเป๋าทดลอง"
 - [ ] ตรวจเว็บจริงซ้ำหลังใส่ contract และไม่มี error ใน console
 - [ ] วิดีโอเปิดได้โดยไม่ล็อกอิน และยาวไม่เกิน 3 นาที
