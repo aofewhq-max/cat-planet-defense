@@ -22,7 +22,7 @@
 
 | ธุรกรรม | tx hash | KUB Scan |
 | --- | --- | --- |
-| Deploy contract | รอ: tx hash | รอ: ลิงก์ |
+| Deploy contract | `0x26d805256dcfa9be5f0f7feabccbd58f582ee78f24f19f58b1cd817be0896a6e` | [ดูรายการ](https://www.kubscan.com/tx/0x26d805256dcfa9be5f0f7feabccbd58f582ee78f24f19f58b1cd817be0896a6e) |
 | บันทึกผล (`finishRun`) | รอ: tx hash | รอ: ลิงก์ |
 | ฟักไข่ (`openBox`) | รอ: tx hash | รอ: ลิงก์ |
 | ซื้อแมวพิเศษด้วย USDT (`buyStar`) | รอ: tx hash | รอ: ลิงก์ |
