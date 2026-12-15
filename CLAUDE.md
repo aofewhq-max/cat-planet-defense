@@ -36,6 +36,6 @@
 ## สถานะ (15 ธ.ค. 2026 17:15)
 - เว็บ https://cat-planet-defense.vercel.app (Vercel ขึ้นด้วย CLI ไม่ได้ผูกกับ GitHub: push แล้วเว็บไม่อัปเดตเอง)
 - Contract บน KUB Mainnet `0xC0e30C5025d318dED67cC5939f249a7fbdAdE493` ที่อยู่เดียวกันบน Testnet เป็นคนละ contract ใช้ซ้อม
-- ผ่านแล้ว: ทดสอบ contract 26 ข้อ (`tests/contract/`), `finishRun` และ `openBox` จริงบน Mainnet, เล่นครบบนเว็บจริงที่จอ 390x844
-- **ยังไม่เคยทดสอบจริง:** USDT บน Mainnet, Solana กับ Phantom จริง, ปุ่มเปิดในแอป MetaMask และ KUB Wallet บนมือถือ, โค้ดเชิญ
+- ผ่านแล้ว: ทดสอบ contract 26 ข้อ (`tests/contract/`), `finishRun`, `openBox` และ `buyStar` (USDT) จริงบน Mainnet, เล่นครบบนเว็บจริงที่จอ 390x844
+- **ยังไม่เคยทดสอบจริง:** Solana กับ Phantom จริง, ปุ่มเปิดในแอป MetaMask และ KUB Wallet บนมือถือ, โค้ดเชิญ
 - tx ทั้งหมดอยู่ใน `docs/SUBMISSION.md`
