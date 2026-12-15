@@ -17,15 +17,17 @@ const net = () => ({ id: +$('net').value, ...NETS[$('net').value] }); $('net').o
 // Several wallets can be installed (Phantom also claims window.ethereum), so list them and prefer MetaMask.
 const wallets = []; addEventListener('eip6963:announceProvider', e => { const { info, provider } = e.detail; if (wallets.some(w => w.info.uuid === info.uuid)) return; wallets.push({ info, provider }); const o = new Option(info.name, wallets.length - 1); $('wal').add(o); if (info.rdns === 'io.metamask' || $('wal').value === '') $('wal').value = o.value; });
 dispatchEvent(new Event('eip6963:requestProvider'));
-const fail = e => 'ผิดพลาด: ' + (e.code === 4100 ? 'กระเป๋า ' + $('wal').selectedOptions[0].text + ' ยังไม่อนุญาตบัญชีนี้ ปลดล็อกกระเป๋า เลือก MetaMask ในช่องกระเป๋า แล้วกดอีกครั้ง' : e.shortMessage || e.message);
-const wallet = () => wallets[$('wal').value]?.provider || window.ethereum;
-async function connect(eth, N) { try { return await connect1(eth, N); } catch (e) { if (e.code !== 4100) throw e; await eth.request({ method: 'wallet_requestPermissions', params: [{ eth_accounts: {} }] }); return connect1(eth, N); } }
-async function connect1(eth, N) { const chainId = '0x' + N.id.toString(16), [from] = await eth.request({ method: 'eth_requestAccounts' }), now = async () => parseInt(await eth.request({ method: 'eth_chainId' }), 16);
+let step = '', acct = ''; const fail = e => 'ผิดพลาด: ' + (e.shortMessage || e.message || e) + `\n\nกระเป๋า: ${$('wal').selectedOptions[0].text}\nขั้นที่พัง: ${step}\nบัญชี: ${acct || 'ยังไม่ได้รับ'}\nรหัส: ${e.code ?? '-'}` + (e.code === 4100 ? '\n\nเปิด MetaMask เลือกบัญชีปกติ (ไม่ใช่บัญชีดูอย่างเดียว) แล้วกดอีกครั้ง' : '');
+const wallet = () => { const p = wallets[$('wal').value]?.provider || window.ethereum; return p && { request: a => { step = a.method; return p.request(a); } }; };
+const rpc = async (N, method, params = []) => { step = 'RPC ' + method; const j = await (await fetch(N.rpc, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) })).json(); if (j.error) throw new Error(j.error.message); return j.result; };
+// Connect, estimate, then ask the wallet to sign. A 4100 refusal means nothing was sent, so reset the site permission and try once more.
+async function sendTx(eth, N, build, note) { const go = async () => { const from = acct = await connect1(eth, N), tx = build(from), gas = BigInt(await rpc(N, 'eth_estimateGas', [{ from, ...tx }])) * 120n / 100n, gasPrice = await rpc(N, 'eth_gasPrice'); note?.(gas * BigInt(gasPrice)); return eth.request({ method: 'eth_sendTransaction', params: [{ from, ...tx, gas: '0x' + gas.toString(16), gasPrice, type: '0x0' }] }); };
+  try { return await go(); } catch (e) { if (e.code !== 4100) throw e; const perm = [{ eth_accounts: {} }]; await eth.request({ method: 'wallet_revokePermissions', params: perm }).catch(() => {}); await eth.request({ method: 'wallet_requestPermissions', params: perm }); return go(); } }
+async function connect1(eth, N) { const chainId = '0x' + N.id.toString(16); await eth.request({ method: 'eth_requestAccounts' }); const now = async () => parseInt(await eth.request({ method: 'eth_chainId' }), 16);
   if (await now() !== N.id) { try { await eth.request({ method: 'wallet_switchEthereumChain', params: [{ chainId }] }); } catch (e) { if (e.code === 4001) throw e; await eth.request({ method: 'wallet_addEthereumChain', params: [{ chainId, chainName: N.name, nativeCurrency: { name: N.sym, symbol: N.sym, decimals: 18 }, rpcUrls: [N.rpc], blockExplorerUrls: [N.scan] }] }); } }
-  if (await now() !== N.id) throw new Error('กระเป๋ายังไม่อยู่บน ' + N.name); return from; }
-$('mint').onclick = async () => { $('mint').disabled = true; try { const eth = wallet(), N = net(); if (!eth) throw new Error('ไม่พบกระเป๋า ติดตั้ง MetaMask ก่อน'); if (N.id !== 25925) throw new Error('ใช้ได้เฉพาะ Testnet'); const from = await connect(eth, N);
-  const data = new Interface(['function mint(address,uint256)']).encodeFunctionData('mint', [from, parseUnits('1', N.dec)]), gas = BigInt(await eth.request({ method: 'eth_estimateGas', params: [{ from, to: N.usdt, data }] })) * 125n / 100n, gasPrice = await eth.request({ method: 'eth_gasPrice' });
-  out('ส่งแล้ว\n' + N.scan + '/tx/' + await eth.request({ method: 'eth_sendTransaction', params: [{ from, to: N.usdt, data, gas: '0x' + gas.toString(16), gasPrice, type: '0x0' }] })); } catch (e) { out(fail(e)); } $('mint').disabled = false; };
+  if (await now() !== N.id) throw new Error('กระเป๋ายังไม่อยู่บน ' + N.name); const [from] = await eth.request({ method: 'eth_accounts' }); if (!from) throw Object.assign(new Error('กระเป๋าไม่ส่งบัญชีมาให้'), { code: 4100 }); return from; }
+$('mint').onclick = async () => { $('mint').disabled = true; try { const eth = wallet(), N = net(); if (!eth) throw new Error('ไม่พบกระเป๋า ติดตั้ง MetaMask ก่อน'); if (N.id !== 25925) throw new Error('ใช้ได้เฉพาะ Testnet');
+  const hash = await sendTx(eth, N, from => ({ to: N.usdt, data: new Interface(['function mint(address,uint256)']).encodeFunctionData('mint', [from, parseUnits('1', N.dec)]) })); out('ส่งแล้ว\n' + N.scan + '/tx/' + hash); } catch (e) { out(fail(e)); } $('mint').disabled = false; };
 $('gen').onclick = () => { const w = Wallet.createRandom(); $('signer').value = w.address; $('key').hidden = false; $('key').textContent = 'ใส่ค่านี้ใน Vercel > Settings > Environment Variables แล้วอย่าแชร์ให้ใคร และอย่าโอนเงินเข้าที่อยู่นี้\n\nSIGNER_KEY=' + w.privateKey; };
 $('comp').onclick = async () => { $('comp').disabled = true; try {
   out('กำลังโหลดซอร์สและคอมไพเลอร์ ราว 9 MB…'); const r0 = await fetch('contracts/CatHouse.sol'); if (!r0.ok) throw new Error('ไม่พบ contracts/CatHouse.sol'); const src = await r0.text();
@@ -41,12 +43,9 @@ $('json').onclick = () => { const a = document.createElement('a'); a.href = URL.
 $('dep').onclick = async () => { $('dep').disabled = true; try {
   const eth = wallet(); if (!eth) throw new Error('ไม่พบกระเป๋า ติดตั้ง MetaMask ก่อน'); if (!isAddress($('signer').value.trim())) throw new Error('ใส่ที่อยู่ผู้ตรวจ หรือกดสร้างคีย์ใหม่');
   const N = net(), price = parseUnits($('price').value.trim(), N.dec); if (price <= 0n) throw new Error('ราคาต้องมากกว่า 0');
-  const from = await connect(eth, N);
   const args = [N.usdt, getAddress($('signer').value.trim()), price], data = '0x' + C.evm.bytecode.object + new Interface(C.abi).encodeDeploy(args).slice(2);
-  const gas = BigInt(await eth.request({ method: 'eth_estimateGas', params: [{ from, data }] })) * 115n / 100n, gasPrice = await eth.request({ method: 'eth_gasPrice' });
-  out(`ค่า gas สูงสุดราว ${(Number(gas * BigInt(gasPrice)) / 1e18).toFixed(4)} ${N.sym} ยืนยันในกระเป๋า`);
-  const hash = await eth.request({ method: 'eth_sendTransaction', params: [{ from, data, gas: '0x' + gas.toString(16), gasPrice, type: '0x0' }] }); out('ส่งแล้ว รอยืนยัน\n' + hash);
-  for (let i = 0; i < 60; i++) { await new Promise(r => setTimeout(r, 5000)); const r = await eth.request({ method: 'eth_getTransactionReceipt', params: [hash] }).catch(() => null); if (!r) continue; if (r.status !== '0x1') throw new Error('deploy ไม่ผ่าน ' + hash);
+  const hash = await sendTx(eth, N, () => ({ data }), max => out(`ค่า gas สูงสุดราว ${(Number(max) / 1e18).toFixed(4)} ${N.sym} ยืนยันในกระเป๋า`)); out('ส่งแล้ว รอยืนยัน\n' + hash);
+  for (let i = 0; i < 60; i++) { await new Promise(r => setTimeout(r, 5000)); const r = await rpc(N, 'eth_getTransactionReceipt', [hash]).catch(() => null); if (!r) continue; if (r.status !== '0x1') throw new Error('deploy ไม่ผ่าน ' + hash);
     const a = getAddress(r.contractAddress); return out(`สำเร็จ\nContract: ${a}\n${N.scan}/address/${a}\n\nแก้ config.js เป็น\nwindow.CAT_CONFIG = { contract: '${a}', testnet: ${N.id !== 96} };\n\nใส่ใน Vercel\nCONTRACT=${a}\nCHAIN_ID=${N.id}\n\nConstructor (ใช้ตอน verify)\n${new Interface(C.abi).encodeDeploy(args).slice(2)}`); }
   out('ยังไม่ยืนยัน ตรวจที่ KUB Scan ก่อนกดซ้ำ\n' + hash);
 } catch (e) { out(fail(e)); $('dep').disabled = false; } };
