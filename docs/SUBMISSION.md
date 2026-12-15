@@ -25,9 +25,10 @@
 | ธุรกรรม | tx hash | KUB Scan |
 | --- | --- | --- |
 | Deploy contract | `0x199ef525fcedc98aa6f98ea5c71cb08cd5a5ef74d2bfea8e064741d088561260` | [ดูรายการ](https://testnet.kubscan.com/tx/0x199ef525fcedc98aa6f98ea5c71cb08cd5a5ef74d2bfea8e064741d088561260) |
-| บันทึกผล (`finishRun`) | รอ: tx hash | รอ: ลิงก์ |
-| ฟักไข่ (`openBox`) | รอ: tx hash | รอ: ลิงก์ |
-| ซื้อแมวพิเศษด้วย USDT (`buyStar`) | รอ: tx hash | รอ: ลิงก์ |
+| บันทึกผล (`finishRun`) | `0x7cba27770d8749544855c392a81401cb4ca9f034aa614606e7c6831d19929bf8` | [ดูรายการ](https://testnet.kubscan.com/tx/0x7cba27770d8749544855c392a81401cb4ca9f034aa614606e7c6831d19929bf8) |
+| ฟักไข่ (`openBox`) | `0xb640c68ba3d98ddf6ea4a313bffc13dbf5be7b594f46ce57b68f8ff8910e1af1` | [ดูรายการ](https://testnet.kubscan.com/tx/0xb640c68ba3d98ddf6ea4a313bffc13dbf5be7b594f46ce57b68f8ff8910e1af1) |
+| ซื้อแมวพิเศษด้วย USDT (`buyStar`) | `0x6c7292b4bf8c953cb64d071ad3584e3dff20600be9b800447f1dfc3ce6e73eb2` | [ดูรายการ](https://testnet.kubscan.com/tx/0x6c7292b4bf8c953cb64d071ad3584e3dff20600be9b800447f1dfc3ce6e73eb2) |
+| ฟักแมวพิเศษจาก USDT (`openBox`) ได้ SSR หมายเลข 2 | `0x2b93b5be439ff92bed02651a5a3d9b03ceb2455a90d1ac5682b14337b7c0718e` | [ดูรายการ](https://testnet.kubscan.com/tx/0x2b93b5be439ff92bed02651a5a3d9b03ceb2455a90d1ac5682b14337b7c0718e) |
 | รับแมวพิเศษ Solana (`claimSolana`) | รอ: tx hash | รอ: ลิงก์ |
 | ใช้โค้ดเชิญ (`acceptInvite`) | รอ: tx hash | รอ: ลิงก์ |
 
@@ -44,7 +45,7 @@
 - เลเวลแมวและแมวในเครื่องเก็บไว้ในเบราว์เซอร์
 
 ## โบนัส
-- **USDT (เหรียญทดสอบบน KUB Testnet ไม่มีมูลค่า):** ซื้อแมวพิเศษเกรด SSR แน่นอน สุ่มเฉพาะหน้าตาและบุคลิก เงินเข้ากระเป๋าผู้สร้างโดยตรง หลักฐาน รอ: tx hash
+- **USDT (เหรียญทดสอบบน KUB Testnet ไม่มีมูลค่า):** ซื้อแมวพิเศษเกรด SSR แน่นอน สุ่มเฉพาะหน้าตาและบุคลิก เงินเข้ากระเป๋าผู้สร้างโดยตรง [หลักฐาน](https://testnet.kubscan.com/tx/0x6c7292b4bf8c953cb64d071ad3584e3dff20600be9b800447f1dfc3ce6e73eb2) (รายการทดสอบนี้ผู้ซื้อเป็นกระเป๋าเดียวกับผู้สร้าง)
 - **Solana:** เซ็น memo ที่ผูกกับที่อยู่ KUB เซิร์ฟเวอร์ตรวจรายการบน Solana แล้วออกลายเซ็น ผู้เล่นนำไปรับแมวพิเศษบน KUB ใช้ได้กระเป๋าละครั้ง หลักฐาน รอ: Solana signature และ tx hash บน KUB
 
 ## AI ที่ใช้
@@ -81,11 +82,11 @@
 
 ## เช็กลิสต์ก่อนกดส่ง
 - [x] ลิงก์เกมเปิดได้ เล่นจบรอบ ฟักไข่ จัดทีม และผสมแมวได้ที่จอ 390x844 (ตรวจ 15 ธ.ค. 15:33 ก่อนใส่ contract)
-- [ ] GitHub เป็น public และเปิดได้
-- [ ] ที่อยู่ contract ขึ้นใน KUB Scan (Testnet)
+- [x] GitHub เป็น public และเปิดได้
+- [x] ที่อยู่ contract ขึ้นใน KUB Scan (Testnet)
 - [ ] แบบฟอร์มให้ยืนยันว่าเกมทำงานบน KUB Mainnet รุ่นนี้อยู่บน Testnet ต้องถามทีมงานก่อนติ๊ก
-- [ ] มี tx บันทึกผลและฟักไข่ที่ status = 1
-- [ ] เว็บจริงไม่ขึ้น "โหมดกระเป๋าทดลอง"
+- [x] มี tx บันทึกผลและฟักไข่ที่ status = 1 (Testnet ตรวจ 16:27)
+- [x] เว็บจริงไม่ขึ้น "โหมดกระเป๋าทดลอง"
 - [ ] ตรวจเว็บจริงซ้ำหลังใส่ contract และไม่มี error ใน console
 - [ ] วิดีโอเปิดได้โดยไม่ล็อกอิน และยาวไม่เกิน 3 นาที
 - [ ] ลิงก์ KUB Developer Center
