@@ -34,7 +34,7 @@ a,.link{color:var(--yel);font-weight:700;text-decoration:underline;text-underlin
 <div id="stage"><canvas id="cv" aria-label="สนามป้องกันดาวแมว"></canvas>
 <div id="home" class="col"><div class="bar"><span id="lv"></span><button class="round" id="who">ยังไม่ต่อกระเป๋า</button></div>
  <h1>ดาวแมว<b>โดนบุก</b></h1><p>อุกกาบาตนิสัยเสียกำลังมา<br>มีแต่ทีมแมวของคุณที่ปกป้องดาวแมวได้</p>
- <div class="btn"><button class="go" id="play">เล่นเลย</button><button class="alt" id="login" style="background:var(--bg)">ต่อกระเป๋า KUB</button></div>
+ <div class="btn"><button class="go" id="play">เล่นเลย</button><button class="alt" id="bag" style="background:var(--bg)">แมวของฉัน</button><button class="alt" id="login" style="background:var(--bg)">ต่อกระเป๋า KUB</button></div>
  <p><button class="link" id="how">วิธีเล่น</button></p></div>
 <p id="say" hidden></p>
 <style>
@@ -356,7 +356,7 @@ const TU=[['อุกกาบาตนิสัยเสียตกลงม�
 function tut(i){ti=i;if(i>3)return play();$('home').hidden=$('say').hidden=true;if(cur!='tut')show('tut');$('tp').innerHTML=`<svg viewBox="0 0 360 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${tB}${TU[i][2]()}</svg>`;$('td').innerHTML=[0,1,2,3].map(n=>`<i class="${n==i?'on':''}"></i>`).join('');$('tT').textContent=TU[i][0];$('tP').textContent=TU[i][1];$('tN').textContent=i==3?'เล่นเลย':'ต่อไป'}
 const net=()=>{if(!G||G.over){$('home').hidden=$('say').hidden=true;$('nC').innerHTML=catSVG(S.cats[S.team[0]],80);show('net');CatGame.render?.()}};
 $('tB').onclick=()=>ti?tut(ti-1):home();$('tN').onclick=()=>tut(ti+1);$('how').onclick=()=>tut(0);
-$('play').onclick=$('again').onclick=$('vA').onclick=play;$('login').onclick=$('who').onclick=$('toChain').onclick=$('vW').onclick=$('pN').onclick=net;$('hatchNow').onclick=egg;$('vM').onclick=cats;$('ult').onclick=ult;$('pau').onclick=pause;
+$('play').onclick=$('again').onclick=$('vA').onclick=play;$('login').onclick=$('who').onclick=$('toChain').onclick=$('vW').onclick=$('pN').onclick=net;$('hatchNow').onclick=egg;$('vM').onclick=$('bag').onclick=cats;$('ult').onclick=ult;$('pau').onclick=pause;
 for(const b of document.querySelectorAll('[data-home]'))b.onclick=home;$('tabs').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;({home,play,cats,pro})[t]?.()};
 $('sw').onclick=()=>{S.mute=!S.mute;save();$('sw').setAttribute('aria-checked',!S.mute)};$('spd').onclick=()=>{speed=speed==1?2:1;$('spd').textContent='เร็ว x'+speed};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
@@ -370,7 +370,7 @@ let last=0;function loop(t){const d=Math.min(.05,(t-last)/1e3||0);last=t;now+=d;
  if(G&&!paused){for(let i=0;i<speed&&!paused;i++)step(Q?d*.5/speed:d);hud();if(G.over){G.end=(G.end||0)+d;if(G.end>.9)finish()}}
  if(Q&&$('pop').hidden)stepQ(d);if(cur=='home'||G)draw();if(Q)drawQ();requestAnimationFrame(loop)}
 addEventListener('click',e=>{const b=e.target.closest('[data-js]');if(!b)return;const t=JSON.stringify(catJSON(+b.dataset.js),null,2);navigator.clipboard.writeText(t).then(()=>b.textContent='คัดลอกแล้ว',()=>{const p=document.createElement('pre');p.textContent=t;p.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px';b.replaceWith(p)})});
-window.CatGame={last:null,json:catJSON,svg:catNew,mock:0,qte:()=>Q&&{t:Q.t,cur:curQ(),bez,ox,H},who:'',open:net,reveal,sync(list,mock){const key=new Set(list.map(c=>c.s)),tm=S.team.map(i=>S.cats[i]);let a=S.cats.filter(s=>!meta(s).id||key.has(s));for(const q of list){const m=meta(q.s);m.id=q.id;m.star=q.star;m.mock=mock?1:0;if(!a.includes(q.s))a.push(q.s)}for(let n=0;a.length<4;n++){const z=low(mk([4,6,0,9][n%4]));meta(z).o=1;a.push(z)};setTeam(a,tm);sel=-1;save()}};
+window.CatGame={last:null,json:catJSON,svg:catNew,mock:0,qte:()=>Q&&{t:Q.t,cur:curQ(),bez,ox,H},who:'',open:net,cats,reveal,sync(list,mock){const key=new Set(list.map(c=>c.s)),tm=S.team.map(i=>S.cats[i]);let a=S.cats.filter(s=>!meta(s).id||key.has(s));for(const q of list){const m=meta(q.s);m.id=q.id;m.star=q.star;m.mock=mock?1:0;if(!a.includes(q.s))a.push(q.s)}for(let n=0;a.length<4;n++){const z=low(mk([4,6,0,9][n%4]));meta(z).o=1;a.push(z)};setTeam(a,tm);sel=-1;save()}};
 // ---------- practice wallet: a local stand-in for CatHouse.sol, used only while config.js has no contract ----------
 const MOCK=!window.CAT_CONFIG?.contract&&window.CAT_CONFIG?.mock!==false;
 if(MOCK){const K0=()=>({on:0,box:'',fa:0,fb:0,cats:[],next:1,usdt:10,kub:5,runs:0,best:0,streak:0,lv:1,hp:300,max:300,inv:0,joined:0,sol:0,bossBox:0,log:[]});let K=K0(),busy='';try{K={...K,...JSON.parse(localStorage.getItem('catMock'))}}catch(e){}

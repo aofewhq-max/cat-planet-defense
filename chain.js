@@ -65,6 +65,8 @@ async function open_() {
 }
 const act = {
   open: open_,
+  cats: async () => G.cats(),
+  link: async () => { await navigator.clipboard.writeText(location.href); $('chain').querySelector('[data-act=link]').textContent = 'คัดลอกแล้ว'; await wait(900); },
   save: async () => { const l = G.last; if (!l) return; await send('บันทึกผล', view, 'finishRun', [Math.min(20000, l.score), Math.min(250, l.kills), l.win, l.moved]); G.last = null; await sync(); },
   boss: async () => { await send('รับไข่บอสจักรวาล', view, 'claimBoss', [D.lv - 1n]); await sync(); },
   join: async () => { const a = ($('refIn')?.value || '').trim(); const m = a.match(/0x[0-9a-fA-F]{40}/); if (!m) throw new Error('วางลิงก์หรือโค้ดของเพื่อนก่อน'); await send('ใช้โค้ดเพื่อน', view, 'acceptInvite', [m[0]]); await sync(); },
@@ -97,16 +99,20 @@ const lib = () => window.solanaWeb3 || new Promise((ok, no) => { const s = docum
 G.chainFuse = (a, b) => run(async () => { if (!me) throw new Error('ต่อกระเป๋าก่อน'); G.open(); if (D.box.kind > 0n) throw new Error(ERR.OPEN_BOX_FIRST); await send('ผสมแมว', view, 'fuse', [a, b]); await sync(); });
 
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+// Phone browsers have no wallet extension: open this page inside the wallet app, where a wallet is injected.
+const phone = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform);
+const noWallet = () => phone ? `<a class="go" style="display:grid;place-items:center;text-decoration:none" href="https://link.metamask.io/dapp/${esc(location.host + location.pathname + location.search)}">เปิดเกมในแอป MetaMask</a><button class="alt" data-act="link">คัดลอกลิงก์เกม</button><p class="info note">ใช้ KUB Wallet: คัดลอกลิงก์ แล้ววางในเบราว์เซอร์ของแอป KUB Wallet<br>แมวและผลรอบที่เล่นในเบราว์เซอร์นี้จะไม่ตามไป ให้เล่นในแอปแล้วบันทึกผลที่นั่น</p>` : `<p class="info">ไม่พบกระเป๋าในเบราว์เซอร์นี้ ติดตั้ง MetaMask แล้วรีเฟรชหน้านี้</p>`;
+addEventListener('ethereum#initialized', () => render(), { once: true });
 const b = (a, t, c = 'alt', off) => `<button class="${c}" data-act="${a}" ${off || busy.endsWith('…') ? 'disabled' : ''}>${t}</button>`;
 function render() {
   const el = $('chain'); if (!el) return; const typed = $('refIn')?.value;
   let h = busy ? `<p class="info" role="status">${esc(busy)}</p>` : '';
   if (!me) {
-    const list = wallets.length ? wallets.map((w, i) => b('w' + i, 'เชื่อม ' + esc(w.info.name), 'go')).join('') : window.ethereum ? b('inj', 'เชื่อมกระเป๋า', 'go') : `<p class="info">ไม่พบกระเป๋าในเบราว์เซอร์นี้ บนมือถือให้เปิดลิงก์เกมจากเบราว์เซอร์ในแอป KUB Wallet หรือ MetaMask</p>`;
+    const list = wallets.length ? wallets.map((w, i) => b('w' + i, 'เชื่อม ' + esc(w.info.name), 'go')).join('') : window.ethereum ? b('inj', 'เชื่อมกระเป๋า', 'go') : noWallet();
     h += `<p>ต่อกระเป๋า ${NET.name} แมวในกระเป๋าเป็น NFT ของคุณบน KUB แล้วยังได้ช่วยตีบอสจักรวาลและขึ้นตารางคะแนน</p>${list}`;
   } else if (D) {
     const box = D.box.kind > 0n;
-    h += `<p><b>${short(me)}</b> · ${Number(formatEther(D.bal)).toFixed(3)} ${NET.sym} · แมวในกระเป๋า ${D.n} ตัว · QTE ต่อเนื่อง ${D.p.streak} วัน</p>`;
+    h += `<p><b>${short(me)}</b> · ${Number(formatEther(D.bal)).toFixed(3)} ${NET.sym} · แมวในกระเป๋า ${D.n} ตัว · QTE ต่อเนื่อง ${D.p.streak} วัน</p>${b('cats', 'ดูแมว จัดทีม และผสมแมว')}`;
     if (box) h += `<div class="info"><b>มีไข่รอฟักในกระเป๋า</b><p class="note">ฟักภายในราว 15 นาที ถ้าช้ากว่านั้นยังได้แมว แต่ไข่จากการเล่นจะได้เกรด N</p>${b('open', 'ฟักไข่', 'go')}</div>`;
     else if (G.last) h += `<div class="info"><b>รอบล่าสุด ${G.last.score.toLocaleString()} คะแนน</b>${b('save', 'บันทึกผลและรับไข่', 'go')}</div>`;
     else h += `<p class="info">เล่นจบหนึ่งรอบ แล้วกลับมาบันทึกผลเพื่อรับไข่</p>`;
