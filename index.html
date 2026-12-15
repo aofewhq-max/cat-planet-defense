@@ -49,8 +49,8 @@ a,.link{color:var(--yel);font-weight:700;text-decoration:underline;text-underlin
 </style>
 <div id="hud" class="col" hidden><div class="r"><span class="ht"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21S2 14 2 8.500A5.500 5.500 0 0 1 12 5.500 5.500 5.500 0 0 1 22 8.500C22 14 12 21 12 21z"/></svg></span>
  <div class="m"><div><span>พลังดาว</span><span id="hpT"></span></div><div class="tr"><i id="hp"></i></div></div><button id="pau" aria-label="พักเกม"><i></i><i></i></button></div>
- <div class="pills"><span id="wv"></span><span id="sc"></span><span id="cn" style="color:var(--yel)"></span><button id="spd">เร็ว x1</button></div><div class="pills" id="bf"></div></div>
-<div id="fight" class="col" hidden><p>แตะค้างเพื่อช่วยยิง แตะอุกกาบาตเพื่อให้แมวรุม</p><button class="go" id="ult" disabled></button></div>
+ <div class="pills"><span id="wv"></span><span id="sc"></span><span id="cn" style="color:var(--yel)"></span><button id="spd">เร็ว x1</button><button id="aut" aria-pressed="false">ออโต้ ปิด</button></div><div class="pills" id="bf"></div></div>
+<div id="fight" class="col" hidden><p>แตะค้างหรือชี้เมาส์เพื่อช่วยยิง แตะหรือชี้อุกกาบาตเพื่อให้แมวรุม</p><button class="go" id="ult" disabled></button></div>
 <div id="msg" aria-live="polite"></div></div>
 <style>
 #pop{position:fixed;inset:0;z-index:5;background:#0b0b16cc;display:grid;place-items:center;padding:16px;overflow-y:auto}
@@ -215,7 +215,7 @@ const plv=()=>{let x=S.pxp,l=1;while(x>=150+l*50){x-=150+l*50;l++}return{l,x,n:1
 let ac;const beep=(f,d=.08,t='triangle',v=.05,to=f)=>{if(S.mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=t;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start();o.stop(n+d)};
 addEventListener('pointerdown',()=>{try{ac=ac||new AudioContext;ac.resume()}catch(e){}});
 // ---------- fight ----------
-let G=null,H=800,ox=0,speed=1,paused=false,aim=null;
+let G=null,H=800,ox=0,speed=1,paused=false,aim=null,auto=false;
 const X=[56,152,248,344],CY=()=>H-196,hit=()=>H-250;
 const ex=e=>200+e.l*165*(.75+.25*e.p)+(e.k=='phone'?Math.sin(e.t*2.6)*24:0),ey=e=>-50+(hit()+50)*e.p;
 const KD=['soda','chips','phone','smoke'],WV=[[8,2],[10,3],[11,4],[12,4],[8,4]];
@@ -237,7 +237,8 @@ function step(dt){const g=G;if(!g||g.over)return;g.t+=dt;g.stun=Math.max(0,g.stu
   const first=g.foc&&g.foc.p>.05?g.foc:near[0],n=c.t[0]=='E'?2:1;
   for(let j=0;j<n;j++){const e=j?near.find(o=>o!=first)||first:first;let d=(n==2?5.2:8.2)*(.7+c.v[0]/170)*pw(),cr=R()<c.v[2]/300;if(cr)d*=2.4;if(e.k=='boss')d*=.8+c.v[3]/150;
    g.sh.push({x:X[i],y:CY()-36,e,d,c,cr,col:GC[c.g][1]})}beep(520+i*60,.05,'sine',.02)});
- g.man-=dt;if(aim&&g.man<=0){g.man=.24;const y=CY()-44,a=Math.atan2(Math.min(aim.y,y-20)-y,aim.x-200);g.sh.push({x:200,y,vx:Math.cos(a)*600,vy:Math.sin(a)*600,d:8*pw(),col:'#ffc83d',man:1});beep(700,.04,'sine',.025)}
+ g.man-=dt;let tg=aim;if(!tg&&auto&&!g.sim){const f=live.filter(e=>e.p>.05).reduce((m,e)=>!m||e.p>m.p?e:m,null);if(f)tg={x:ex(f),y:ey(f)}}
+ if(tg&&g.man<=0){g.man=.24;const y=CY()-44,a=Math.atan2(Math.min(tg.y,y-20)-y,tg.x-200);g.sh.push({x:200,y,vx:Math.cos(a)*600,vy:Math.sin(a)*600,d:8*pw(),col:'#ffc83d',man:1});beep(700,.04,'sine',.025)}
  for(const s of g.sh){s.px=s.x;s.py=s.y;if(s.man){s.x+=s.vx*dt;s.y+=s.vy*dt;const e=live.find(e=>e.hp>0&&Math.hypot(ex(e)-s.x,ey(e)-s.y)<e.r+9);if(e){hurt(e,s.d);s.dead=1}if(s.y<-20||s.x<-20-ox||s.x>420+ox)s.dead=1;continue}
   if(s.e.hp<=0){s.dead=1;continue}const dx=ex(s.e)-s.x,dy=ey(s.e)-s.y,q=Math.hypot(dx,dy),m=560*dt;
   if(q<m+s.e.r*.5){s.dead=1;hurt(s.e,s.d,s.cr,s.c);if(s.c.t[3]=='J'&&s.e.k!='boss')s.e.p=Math.max(0,s.e.p-.014);if(s.c.t[2]=='F'&&s.e.hp<=0)g.hp=Math.min(g.mx,g.hp+s.c.v[4]/4.5);
@@ -364,7 +365,9 @@ addEventListener('keydown',e=>{if(Q&&e.code=='Space'){e.preventDefault();if(!e.r
 const pt=e=>{const r=cv.getBoundingClientRect(),s=H/r.height;return{x:(e.clientX-r.left)*s-ox,y:(e.clientY-r.top)*s}};
 cv.onpointerdown=e=>{const p=pt(e);if(!G){if(cur!='home'||p.y<H-310)return;const i=[[0,52],[1,36],[2,36],[3,32]].find(([n,r])=>Math.abs([200,92,308,26][n]-p.x)<r)?.[0];if(i==null)return;const q=info(S.cats[S.team[i]]);$('say').hidden=false;$('say').textContent=`${q.name}: ${T[q.t][2]}`;beep(700+i*90,.15,'sine',.05,1000);return}
  if(Q){try{cv.setPointerCapture(e.pointerId)}catch(_){}return pressQ(p)}if(paused)return;cv.setPointerCapture(e.pointerId);const h=G.en.find(n=>Math.hypot(ex(n)-p.x,ey(n)-p.y)<n.r*1.2+10);const dr=G.dr.find(d=>Math.hypot(d.x-p.x,d.y-p.y)<38);if(dr)return eat(dr);if(h)G.foc=h;aim=p};
-cv.onpointermove=e=>{if(Q)moveQ(pt(e));else if(aim)aim=pt(e)};cv.onpointerup=cv.onpointercancel=()=>{aim=null;if(Q)Q.p=Q.ang=null};
+cv.onpointermove=e=>{const p=pt(e);if(Q)return moveQ(p);if(aim)aim=p;if(G&&!paused&&e.pointerType=='mouse'){aim=p;const h=G.en.find(n=>Math.hypot(ex(n)-p.x,ey(n)-p.y)<n.r*1.2+10);if(h)G.foc=h}};
+cv.onpointerup=cv.onpointercancel=e=>{aim=e.type=='pointerup'&&e.pointerType=='mouse'&&G&&!Q&&!paused?pt(e):null;if(Q)Q.p=Q.ang=null};cv.onpointerleave=e=>{if(e.pointerType=='mouse'&&!e.buttons)aim=null};
+$('aut').onclick=()=>{auto=!auto;$('aut').textContent='ออโต้ '+(auto?'เปิด':'ปิด');$('aut').setAttribute('aria-pressed',auto)};
 addEventListener('keyup',e=>{if(Q&&e.code=='Space')Q.p=null});
 let last=0;function loop(t){const d=Math.min(.05,(t-last)/1e3||0);last=t;now+=d;if(fl>0&&(fl-=d)<=0)$('msg').textContent='';
  if(G&&!paused){for(let i=0;i<speed&&!paused;i++)step(Q?d*.5/speed:d);hud();if(G.over){G.end=(G.end||0)+d;if(G.end>.9)finish()}}
