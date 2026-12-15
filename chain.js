@@ -106,7 +106,7 @@ addEventListener('ethereum#initialized', () => render(), { once: true });
 const b = (a, t, c = 'alt', off) => `<button class="${c}" data-act="${a}" ${off || busy.endsWith('…') ? 'disabled' : ''}>${t}</button>`;
 function render() {
   const el = $('chain'); if (!el) return; const typed = $('refIn')?.value;
-  let h = busy ? `<p class="info" role="status">${esc(busy)}</p>` : '';
+  let h = C.testnet ? '<p class="info note"><b>เว็บทดสอบ KUB Testnet</b><br>เหรียญและแมวที่นี่ไม่มีมูลค่า <a target="_blank" rel="noopener" href="https://faucet.kubchain.com">ขอ tKUB ฟรี</a> · <a target="_blank" rel="noopener" href="deploy.html?net=25925">ขอ USDT ทดลอง</a></p>' : ''; h += busy ? `<p class="info" role="status">${esc(busy)}</p>` : '';
   if (!me) {
     const list = wallets.length ? wallets.map((w, i) => b('w' + i, 'เชื่อม ' + esc(w.info.name), 'go')).join('') : window.ethereum ? b('inj', 'เชื่อมกระเป๋า', 'go') : noWallet();
     h += `<p>ต่อกระเป๋า ${NET.name} แมวในกระเป๋าเป็น NFT ของคุณบน KUB แล้วยังได้ช่วยตีบอสจักรวาลและขึ้นตารางคะแนน</p>${list}`;

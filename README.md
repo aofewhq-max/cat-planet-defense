@@ -1,6 +1,10 @@
 # ดาวแมวโดนบุก (Cat Planet Defense)
 เกมป้องกันดาวแมวบน KUB Chain: จัดทีมแมว 16 บุคลิกยิงอุกกาบาตนิสัยเสีย พอดาวใกล้พังให้กด QTE ตามจังหวะเพื่อฟื้นพลัง แทนการจ่ายเงิน
 
+## ลิงก์
+- เกมจริง (KUB Mainnet): https://cat-planet-defense.vercel.app
+- เว็บทดสอบ (KUB Testnet เหรียญไม่มีมูลค่า): https://cat-planet-defense-testnet.vercel.app
+
 ## ขึ้นใช้งาน
 1. อัปโหลดโฟลเดอร์นี้ขึ้น GitHub แล้ว Import เข้า Vercel (Framework: Other) จะเล่นแบบ guest ได้ทันที
 2. เปิด `/deploy.html` บนคอมที่มี MetaMask: สร้างคีย์ผู้ตรวจ > คอมไพล์ > Deploy

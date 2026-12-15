@@ -13,7 +13,7 @@ const $ = i => document.getElementById(i), out = t => $('out').textContent = t; 
 const NETS = { 96: { name: 'KUB Mainnet', sym: 'KUB', rpc: 'https://rpc.bitkubchain.io', scan: 'https://www.kubscan.com', usdt: '0x21CdC3706B8C7B1836Df0E533Dd884069521350B', dec: 6 },
   // Testnet has no official USDT: this is a public test token that anyone can mint.
   25925: { name: 'KUB Testnet', sym: 'tKUB', rpc: 'https://rpc-testnet.bitkubchain.io', scan: 'https://testnet.kubscan.com', usdt: '0x3001359E4D9496D0aAF972104505BF5CEfbc1F75', dec: 18 } };
-const net = () => ({ id: +$('net').value, ...NETS[$('net').value] }); $('net').onchange = () => { $('mint').hidden = net().id !== 25925; };
+const net = () => ({ id: +$('net').value, ...NETS[$('net').value] }); $('net').onchange = () => { $('mint').hidden = net().id !== 25925; }; if (new URLSearchParams(location.search).get('net') === '25925') { $('net').value = '25925'; $('net').onchange(); }
 // Several wallets can be installed (Phantom also claims window.ethereum), so list them and prefer MetaMask.
 const wallets = []; addEventListener('eip6963:announceProvider', e => { const { info, provider } = e.detail; if (wallets.some(w => w.info.uuid === info.uuid)) return; wallets.push({ info, provider }); const o = new Option(info.name, wallets.length - 1); $('wal').add(o); if (info.rdns === 'io.metamask' || $('wal').value === '') $('wal').value = o.value; });
 dispatchEvent(new Event('eip6963:requestProvider'));

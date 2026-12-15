@@ -35,7 +35,7 @@ a,.link{color:var(--yel);font-weight:700;text-decoration:underline;text-underlin
 <div id="home" class="col"><div class="bar"><span id="lv"></span><button class="round" id="who">ยังไม่ต่อกระเป๋า</button></div>
  <h1>ดาวแมว<b>โดนบุก</b></h1><p>อุกกาบาตนิสัยเสียกำลังมา<br>มีแต่ทีมแมวของคุณที่ปกป้องดาวแมวได้</p>
  <div class="btn"><button class="go" id="play">เล่นเลย</button><button class="alt" id="bag" style="background:var(--bg)">แมวของฉัน</button><button class="alt" id="login" style="background:var(--bg)">ต่อกระเป๋า KUB</button></div>
- <p><button class="link" id="how">วิธีเล่น</button></p></div>
+ <p><button class="link" id="how">วิธีเล่น</button> <a class="link" id="other" style="display:inline-block;padding:11px 10px;pointer-events:auto"></a></p></div>
 <p id="say" hidden></p>
 <style>
 #hud{position:absolute;inset:12px 0 auto;display:grid;gap:9px;pointer-events:none}#hud button{pointer-events:auto}
@@ -272,7 +272,7 @@ function draw(){c.setTransform(k,0,0,k,ox*k,0);c.fillStyle='#14142b';c.fillRect(
 const flash=t=>{$('msg').textContent=t;fl=1.5},num=n=>n.toLocaleString();let cur='home';
 function show(id){cur=id;for(const s of document.querySelectorAll('.sheet'))s.hidden=s.id!=id;if($(id)?.scrollTo)$(id).scrollTop=0;const n=id=='cats'||id=='pro';$('tabs').hidden=!n;for(const b of document.querySelectorAll('[data-t]'))b.dataset.t==id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
 const pop=h=>{$('pop').hidden=!h;if(h){$('box').innerHTML=h;$('box').focus({preventScroll:true})}};
-function home(){G=null;Q=null;aim=null;pop('');show('home');$('home').hidden=false;$('say').hidden=true;$('hud').hidden=$('fight').hidden=true;$('msg').textContent='';$('lv').textContent=`ด่าน ${S.stage} · QTE ต่อเนื่อง ${S.streak} วัน`;$('who').textContent=CatGame.who||'ยังไม่ต่อกระเป๋า';$('login').textContent=CatGame.who?'กระเป๋าและเพื่อน':'ต่อกระเป๋า KUB'}
+function home(){G=null;Q=null;aim=null;pop('');show('home');$('home').hidden=false;$('say').hidden=true;$('hud').hidden=$('fight').hidden=true;$('msg').textContent='';$('lv').textContent=`${window.CAT_CONFIG?.testnet?'TESTNET · ':''}ด่าน ${S.stage} · QTE ต่อเนื่อง ${S.streak} วัน`;$('who').textContent=CatGame.who||'ยังไม่ต่อกระเป๋า';$('login').textContent=CatGame.who?'กระเป๋าและเพื่อน':'ต่อกระเป๋า KUB'}
 function play(){show('');$('home').hidden=$('say').hidden=true;$('hud').hidden=false;$('fight').hidden=true;paused=true;tSlot=0;popTeam()}
 // ---------- team popup: pick a slot, then a cat ----------
 let tSlot=0;const cpw=s=>Math.round(stats(s).reduce((a,b)=>a+b)/5);
@@ -398,6 +398,7 @@ if(MOCK){const K0=()=>({on:0,box:'',fa:0,fb:0,cats:[],next:1,usdt:10,kub:5,runs:
  CatGame.mockDrop=x=>{K.cats=K.cats.filter(c=>c.id!=x);delete meta(S.cats.find(s=>meta(s).id==x)).id;put()};
  CatGame.chainFuse=(x,y)=>{if(K.box){$('fE').textContent='ฟักไข่ในกระเป๋าก่อน แล้วค่อยผสม';return}net();tx('ผสมแมว',()=>{K.fa=K.cats.find(c=>c.id==x).s;K.fb=K.cats.find(c=>c.id==y).s;K.cats=K.cats.filter(c=>c.id!=x&&c.id!=y);K.box='fuse'})};
  sync()}
+{const t=window.CAT_CONFIG?.testnet,o=$('other');o.textContent=t?'ไปเว็บหลัก (Mainnet)':'เล่นบน Testnet';o.href=t?'https://cat-planet-defense.vercel.app/':'https://cat-planet-defense-testnet.vercel.app/';if(t)document.title='[TESTNET] '+document.title}
 home();requestAnimationFrame(loop);
 if(window.CAT_CONFIG&&CAT_CONFIG.contract){const q=document.createElement('script');q.type='module';q.src='chain.js';document.head.append(q)}
 window.catSim=o=>{const st=S.stage;S.stage=o.stage||1;newRun();G.sim=1;G.acc=o.acc??0;paused=false;let n=0;while(!G.over&&n++<20000){const e=G.en.filter(e=>e.p>.1).sort((a,b)=>b.p-a.p)[0];aim=o.play&&e&&R()<o.play?{x:ex(e),y:ey(e)}:null;if(o.play&&G.ult>=100)ult();step(1/30)}const r={w:G.over,t:Math.round(G.t),hp:Math.round(G.hp),k:G.w+'/'+G.kills};S.stage=st;home();return r};
