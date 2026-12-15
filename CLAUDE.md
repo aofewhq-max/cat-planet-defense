@@ -33,14 +33,9 @@
 ## กระเป๋าทดลอง
 เมื่อ `contract` ใน `config.js` ว่าง หน้าต่อกระเป๋าจะเป็นโหมดจำลองในเครื่อง (ตัวแปร `MOCK` ใน `index.html`) และปิดเองเมื่อใส่ที่อยู่ contract หรือปิดด้วย `mock: false` ห้ามใช้ภาพหรือรายการจากโหมดนี้เป็นหลักฐาน on-chain ตอนส่งงาน
 
-## สถานะ
-ทดสอบแล้ว: เกมครบ flow, flow เชนกับกระเป๋าจำลอง, contract รุ่นก่อนคอมไพล์ผ่านและผ่าน 38 ข้อใน EVM จำลอง หลังจากนั้นแก้ช่วงความหายาก, แมวแฝด (28) และตัดโบนัสไข่ตอนชนะ **รุ่นปัจจุบันยังไม่ได้คอมไพล์ซ้ำ** ให้กดคอมไพล์ใน `/deploy.html` ก่อน deploy
-**ยังไม่เคยทดสอบ:** กระเป๋าจริง, KUB Mainnet, Phantom, `api/solana.js` ทั้งไฟล์
-
-## งานถัดไป ตามลำดับ
-1. ถามผู้ใช้ว่า deploy contract ไปแล้วหรือยัง contract เปลี่ยนตอนราว 14:35 ถ้า deploy รุ่นก่อนหน้านั้นไว้ ต้อง deploy ใหม่ (แก้อีกครั้งราว 15:00: ผสมได้เฉพาะเกรดเดียวกัน)
-2. สร้าง GitHub repo และขึ้น Vercel (Framework: Other) ให้ได้ลิงก์จริงก่อนอย่างอื่น
-3. พาผู้ใช้เปิด `/deploy.html` แล้วนำที่อยู่ contract ใส่ `config.js` และ env `CONTRACT`
-4. ลองจริง: บันทึกผล > ฟักไข่ > USDT > Solana > โค้ดเชิญ เก็บ tx hash ไว้ใน `docs/SUBMISSION.md`
-5. เขียนข้อความส่งงานและบท pitch ใน `docs/SUBMISSION.md` ห้ามแต่งตัวเลขหรือ tx hash
-6. หลัง 16:30 แก้เฉพาะบั๊ก
+## สถานะ (15 ธ.ค. 2026 17:15)
+- เว็บ https://cat-planet-defense.vercel.app (Vercel ขึ้นด้วย CLI ไม่ได้ผูกกับ GitHub: push แล้วเว็บไม่อัปเดตเอง)
+- Contract บน KUB Mainnet `0xC0e30C5025d318dED67cC5939f249a7fbdAdE493` ที่อยู่เดียวกันบน Testnet เป็นคนละ contract ใช้ซ้อม
+- ผ่านแล้ว: ทดสอบ contract 26 ข้อ (`tests/contract/`), `finishRun` และ `openBox` จริงบน Mainnet, เล่นครบบนเว็บจริงที่จอ 390x844
+- **ยังไม่เคยทดสอบจริง:** USDT บน Mainnet, Solana กับ Phantom จริง, ปุ่มเปิดในแอป MetaMask และ KUB Wallet บนมือถือ, โค้ดเชิญ
+- tx ทั้งหมดอยู่ใน `docs/SUBMISSION.md`
