@@ -20,11 +20,11 @@
 ## บนเชน: KUB Testnet (chain id 25925)
 > รุ่นนี้ทำงานบน **KUB Testnet** ยังไม่ได้ขึ้น Mainnet โค้ด contract คอมไพล์แบบ istanbul และประเมินค่า deploy บน Mainnet ผ่านแล้ว
 
-- **Contract:** รอ: ที่อยู่ contract และลิงก์ KUB Scan
+- **Contract:** [`0xC0e30C5025d318dED67cC5939f249a7fbdAdE493`](https://testnet.kubscan.com/address/0xC0e30C5025d318dED67cC5939f249a7fbdAdE493)
 
 | ธุรกรรม | tx hash | KUB Scan |
 | --- | --- | --- |
-| Deploy contract | รอ: tx hash | รอ: ลิงก์ |
+| Deploy contract | `0x199ef525fcedc98aa6f98ea5c71cb08cd5a5ef74d2bfea8e064741d088561260` | [ดูรายการ](https://testnet.kubscan.com/tx/0x199ef525fcedc98aa6f98ea5c71cb08cd5a5ef74d2bfea8e064741d088561260) |
 | บันทึกผล (`finishRun`) | รอ: tx hash | รอ: ลิงก์ |
 | ฟักไข่ (`openBox`) | รอ: tx hash | รอ: ลิงก์ |
 | ซื้อแมวพิเศษด้วย USDT (`buyStar`) | รอ: tx hash | รอ: ลิงก์ |
