@@ -23,7 +23,7 @@ export default async function handler(req, res) {
     const { signature, player } = req.body || {};
     if (typeof signature !== 'string' || !/^[1-9A-HJ-NP-Za-km-z]{64,90}$/.test(signature) || !isAddress(player)) return res.status(400).json({ error: 'ข้อมูลไม่ถูกต้อง' });
     if (!process.env.SIGNER_KEY || !process.env.CONTRACT) return res.status(500).json({ error: 'เซิร์ฟเวอร์ยังไม่ได้ตั้งค่า SIGNER_KEY และ CONTRACT' });
-    const tx = await rpc('getTransaction', [signature, { encoding: 'jsonParsed', commitment: 'confirmed', maxSupportedTransactionVersion: 0 }]);
+    const tx = await rpc('getTransaction', [signature, { encoding: 'jsonParsed', commitment: 'confirmed', maxSupportedTransactionVersion: 1 }]);
     if (!tx) return res.status(200).json({ retry: true, error: 'ยังไม่พบรายการบน Solana ลองอีกครั้ง' });
     if (!memoMatches(tx, player)) return res.status(400).json({ error: 'รายการ Solana นี้ไม่ใช่ของกระเป๋า KUB นี้' });
     return res.status(200).json(await proof(process.env.SIGNER_KEY, process.env.CHAIN_ID || 96, getAddress(process.env.CONTRACT), getAddress(player), signature));
