@@ -2,6 +2,7 @@
 <style>body{font:16px/1.6 system-ui,"Noto Sans Thai",sans-serif;max-width:640px;margin:auto;padding:20px 16px;background:#fff6ea;color:#3b1233}h1{font-size:28px;line-height:1.2}button,input,select{font:inherit;min-height:44px;width:100%;box-sizing:border-box;border-radius:12px;padding:8px 12px;border:2px solid #3b1233;background:#fff;color:inherit}button{background:#d81e5b;color:#fff;font-weight:700;border:0;margin-top:10px}button:disabled{background:#b99aa6}pre{background:#fff;padding:12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}label{display:block;margin-top:12px;font-weight:700}</style></head><body>
 <h1>Deploy CatHouse ขึ้น KUB</h1><p>หน้านี้คอมไพล์ contract ในเบราว์เซอร์ของคุณ แล้วให้กระเป๋าของคุณเป็นคนเซ็น กระเป๋าที่ deploy จะเป็นผู้รับ USDT จากการขายแมวพิเศษ และเปลี่ยนภายหลังไม่ได้</p>
 <label for="net">เครือข่าย</label><select id="net"><option value="25925">KUB Testnet (ทดลอง ใช้ tKUB)</option><option value="96">KUB Mainnet (ใช้ส่งงาน)</option></select>
+<label for="wal">กระเป๋า</label><select id="wal"><option value="">กระเป๋าหลักของเบราว์เซอร์</option></select>
 <label for="price">ราคาแมวพิเศษ (USDT)</label><input id="price" inputmode="decimal" value="0.1">
 <label for="signer">ที่อยู่ผู้ตรวจ Solana</label><input id="signer" placeholder="0x…">
 <button id="gen">สร้างคีย์ผู้ตรวจใหม่</button><pre id="key" hidden></pre>
@@ -13,12 +14,18 @@ const NETS = { 96: { name: 'KUB Mainnet', sym: 'KUB', rpc: 'https://rpc.bitkubch
   // Testnet has no official USDT: this is a public test token that anyone can mint.
   25925: { name: 'KUB Testnet', sym: 'tKUB', rpc: 'https://rpc-testnet.bitkubchain.io', scan: 'https://testnet.kubscan.com', usdt: '0x3001359E4D9496D0aAF972104505BF5CEfbc1F75', dec: 18 } };
 const net = () => ({ id: +$('net').value, ...NETS[$('net').value] }); $('net').onchange = () => { $('mint').hidden = net().id !== 25925; };
-async function connect(eth, N) { const chainId = '0x' + N.id.toString(16), [from] = await eth.request({ method: 'eth_requestAccounts' }), now = async () => parseInt(await eth.request({ method: 'eth_chainId' }), 16);
+// Several wallets can be installed (Phantom also claims window.ethereum), so list them and prefer MetaMask.
+const wallets = []; addEventListener('eip6963:announceProvider', e => { const { info, provider } = e.detail; if (wallets.some(w => w.info.uuid === info.uuid)) return; wallets.push({ info, provider }); const o = new Option(info.name, wallets.length - 1); $('wal').add(o); if (info.rdns === 'io.metamask' || $('wal').value === '') $('wal').value = o.value; });
+dispatchEvent(new Event('eip6963:requestProvider'));
+const fail = e => 'ผิดพลาด: ' + (e.code === 4100 ? 'กระเป๋า ' + $('wal').selectedOptions[0].text + ' ยังไม่อนุญาตบัญชีนี้ ปลดล็อกกระเป๋า เลือก MetaMask ในช่องกระเป๋า แล้วกดอีกครั้ง' : e.shortMessage || e.message);
+const wallet = () => wallets[$('wal').value]?.provider || window.ethereum;
+async function connect(eth, N) { try { return await connect1(eth, N); } catch (e) { if (e.code !== 4100) throw e; await eth.request({ method: 'wallet_requestPermissions', params: [{ eth_accounts: {} }] }); return connect1(eth, N); } }
+async function connect1(eth, N) { const chainId = '0x' + N.id.toString(16), [from] = await eth.request({ method: 'eth_requestAccounts' }), now = async () => parseInt(await eth.request({ method: 'eth_chainId' }), 16);
   if (await now() !== N.id) { try { await eth.request({ method: 'wallet_switchEthereumChain', params: [{ chainId }] }); } catch (e) { if (e.code === 4001) throw e; await eth.request({ method: 'wallet_addEthereumChain', params: [{ chainId, chainName: N.name, nativeCurrency: { name: N.sym, symbol: N.sym, decimals: 18 }, rpcUrls: [N.rpc], blockExplorerUrls: [N.scan] }] }); } }
   if (await now() !== N.id) throw new Error('กระเป๋ายังไม่อยู่บน ' + N.name); return from; }
-$('mint').onclick = async () => { $('mint').disabled = true; try { const eth = window.ethereum, N = net(); if (!eth) throw new Error('ไม่พบกระเป๋า ติดตั้ง MetaMask ก่อน'); if (N.id !== 25925) throw new Error('ใช้ได้เฉพาะ Testnet'); const from = await connect(eth, N);
+$('mint').onclick = async () => { $('mint').disabled = true; try { const eth = wallet(), N = net(); if (!eth) throw new Error('ไม่พบกระเป๋า ติดตั้ง MetaMask ก่อน'); if (N.id !== 25925) throw new Error('ใช้ได้เฉพาะ Testnet'); const from = await connect(eth, N);
   const data = new Interface(['function mint(address,uint256)']).encodeFunctionData('mint', [from, parseUnits('1', N.dec)]), gas = BigInt(await eth.request({ method: 'eth_estimateGas', params: [{ from, to: N.usdt, data }] })) * 125n / 100n, gasPrice = await eth.request({ method: 'eth_gasPrice' });
-  out('ส่งแล้ว\n' + N.scan + '/tx/' + await eth.request({ method: 'eth_sendTransaction', params: [{ from, to: N.usdt, data, gas: '0x' + gas.toString(16), gasPrice, type: '0x0' }] })); } catch (e) { out('ผิดพลาด: ' + (e.shortMessage || e.message)); } $('mint').disabled = false; };
+  out('ส่งแล้ว\n' + N.scan + '/tx/' + await eth.request({ method: 'eth_sendTransaction', params: [{ from, to: N.usdt, data, gas: '0x' + gas.toString(16), gasPrice, type: '0x0' }] })); } catch (e) { out(fail(e)); } $('mint').disabled = false; };
 $('gen').onclick = () => { const w = Wallet.createRandom(); $('signer').value = w.address; $('key').hidden = false; $('key').textContent = 'ใส่ค่านี้ใน Vercel > Settings > Environment Variables แล้วอย่าแชร์ให้ใคร และอย่าโอนเงินเข้าที่อยู่นี้\n\nSIGNER_KEY=' + w.privateKey; };
 $('comp').onclick = async () => { $('comp').disabled = true; try {
   out('กำลังโหลดซอร์สและคอมไพเลอร์ ราว 9 MB…'); const r0 = await fetch('contracts/CatHouse.sol'); if (!r0.ok) throw new Error('ไม่พบ contracts/CatHouse.sol'); const src = await r0.text();
@@ -32,7 +39,7 @@ $('comp').onclick = async () => { $('comp').disabled = true; try {
 } catch (e) { out('ผิดพลาด: ' + e.message); } $('comp').disabled = false; };
 $('json').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(input)], { type: 'application/json' })); a.download = 'CatHouse-standard-input.json'; a.click(); };
 $('dep').onclick = async () => { $('dep').disabled = true; try {
-  const eth = window.ethereum; if (!eth) throw new Error('ไม่พบกระเป๋า ติดตั้ง MetaMask ก่อน'); if (!isAddress($('signer').value.trim())) throw new Error('ใส่ที่อยู่ผู้ตรวจ หรือกดสร้างคีย์ใหม่');
+  const eth = wallet(); if (!eth) throw new Error('ไม่พบกระเป๋า ติดตั้ง MetaMask ก่อน'); if (!isAddress($('signer').value.trim())) throw new Error('ใส่ที่อยู่ผู้ตรวจ หรือกดสร้างคีย์ใหม่');
   const N = net(), price = parseUnits($('price').value.trim(), N.dec); if (price <= 0n) throw new Error('ราคาต้องมากกว่า 0');
   const from = await connect(eth, N);
   const args = [N.usdt, getAddress($('signer').value.trim()), price], data = '0x' + C.evm.bytecode.object + new Interface(C.abi).encodeDeploy(args).slice(2);
@@ -42,5 +49,5 @@ $('dep').onclick = async () => { $('dep').disabled = true; try {
   for (let i = 0; i < 60; i++) { await new Promise(r => setTimeout(r, 5000)); const r = await eth.request({ method: 'eth_getTransactionReceipt', params: [hash] }).catch(() => null); if (!r) continue; if (r.status !== '0x1') throw new Error('deploy ไม่ผ่าน ' + hash);
     const a = getAddress(r.contractAddress); return out(`สำเร็จ\nContract: ${a}\n${N.scan}/address/${a}\n\nแก้ config.js เป็น\nwindow.CAT_CONFIG = { contract: '${a}', testnet: ${N.id !== 96} };\n\nใส่ใน Vercel\nCONTRACT=${a}\nCHAIN_ID=${N.id}\n\nConstructor (ใช้ตอน verify)\n${new Interface(C.abi).encodeDeploy(args).slice(2)}`); }
   out('ยังไม่ยืนยัน ตรวจที่ KUB Scan ก่อนกดซ้ำ\n' + hash);
-} catch (e) { out('ผิดพลาด: ' + (e.shortMessage || e.message)); $('dep').disabled = false; } };
+} catch (e) { out(fail(e)); $('dep').disabled = false; } };
 </script></body></html>
