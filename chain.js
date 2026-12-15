@@ -21,7 +21,7 @@ let eth, me, D = null, busy = '', log = []; try { log = JSON.parse(localStorage.
 const ref = new URLSearchParams(location.search).get('ref');
 
 const say = t => { busy = t; render(); };
-const why = e => { const s = [e?.reason, e?.shortMessage, e?.info?.error?.message, e?.message].filter(Boolean).join(' '); for (const k in ERR) if (s.includes(k)) return ERR[k]; if (e?.code === 'ACTION_REJECTED' || e?.code === 4001) return 'คุณยกเลิกรายการ'; if (/insufficient funds/i.test(s)) return `${NET.sym} ไม่พอจ่ายค่า gas`; return s.slice(0, 160) || 'ทำรายการไม่สำเร็จ'; };
+const why = e => { const s = [e?.reason, e?.shortMessage, e?.info?.error?.message, e?.message].filter(Boolean).join(' '); for (const k in ERR) if (s.includes(k)) return ERR[k]; if (e?.code === 4100) return 'กระเป๋ายังไม่อนุญาตบัญชีนี้ ตัดการเชื่อมต่อเว็บนี้ในกระเป๋า แล้วเชื่อมใหม่'; if (e?.code === 'ACTION_REJECTED' || e?.code === 4001) return 'คุณยกเลิกรายการ'; if (/insufficient funds/i.test(s)) return `${NET.sym} ไม่พอจ่ายค่า gas`; return s.slice(0, 160) || 'ทำรายการไม่สำเร็จ'; };
 async function run(f) { if (busy.endsWith('…')) return; try { await f(); busy = ''; } catch (e) { console.error(e); busy = why(e); } render(); }
 
 async function connect(p) {
